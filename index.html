@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Blessures invisibles — Chiffres clés interactifs</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@320;340;450;480;540;700&family=JetBrains+Mono&display=swap');
+:root{
+ --ink:#000;--canvas:#fff;--inverse-canvas:#000;--inverse-ink:#fff;
+ --hairline:#e6e6e6;--hairline-soft:#f1f1f1;--surface-soft:#f7f7f5;
+ --lime:#dceeb1;--lilac:#c5b0f4;--cream:#f4ecd6;--pink:#efd4d4;--mint:#c8e6cd;--coral:#f3c9b6;--navy:#1f1d3d;
+ --magenta:#ff3d8b;--success:#1ea64a;
+ --sans:'Inter','SF Pro Display',system-ui,helvetica,sans-serif;
+ --mono:'JetBrains Mono','SF Mono',menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--canvas);color:var(--ink);line-height:1.45;letter-spacing:-.14px;font-weight:330;font-size:17px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 32px}
+section{margin:0 auto;max-width:1100px;padding:0 32px;margin-bottom:96px}
+/* TYPE */
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.54px;text-transform:uppercase;font-weight:400;color:var(--ink)}
+.display{font-size:clamp(40px,7vw,58px);font-weight:300;line-height:1.05;letter-spacing:-.96px;margin:16px 0 24px;max-width:1100px}
+.headline{font-size:26px;font-weight:540;line-height:1.35;letter-spacing:-.26px}
+.subhead{font-size:22px;font-weight:340;line-height:1.4;letter-spacing:-.26px;max-width:1100px}
+.body-lg{font-size:19px;font-weight:330;line-height:1.4;letter-spacing:-.14px}
+.caption{font-family:var(--mono);font-size:12px;letter-spacing:.6px;text-transform:uppercase}
+.link{font-weight:480;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* HERO — white editorial */
+.hero{padding:96px 0 64px}
+.hero .q{font-weight:340;font-size:22px;line-height:1.4;letter-spacing:-.26px;max-width:1100px;margin-bottom:32px}
+.hero .thesis{border:1px solid var(--hairline);border-radius:24px;padding:32px;max-width:1100px}
+.hero .thesis b{font-weight:540}
+.pill{display:inline-block;background:var(--ink);color:var(--canvas);font-weight:480;font-size:18px;line-height:1.4;letter-spacing:-.1px;border-radius:50px;padding:10px 24px;cursor:default}
+.pill.secondary{background:var(--canvas);color:var(--ink);border:1px solid var(--hairline)}
+.hint{margin-top:28px;font-weight:330}
+/* METHOD */
+.method{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
+.mstep{flex:1;min-width:160px;background:var(--surface-soft);border-radius:8px;padding:20px}
+.mstep .n{font-size:40px;font-weight:540;letter-spacing:-.96px;line-height:1.05}
+.mstep .d{font-size:15px;font-weight:330;line-height:1.45}
+.marrow{align-self:center;font-weight:700;font-size:20px}
+/* COLOR BLOCK */
+.block{border-radius:24px;padding:48px;margin-bottom:96px}
+.block h2{font-size:40px;font-weight:340;line-height:1.1;letter-spacing:-.96px;margin:12px 0 8px}
+.block .subhead{margin-bottom:24px}
+.block .headline{margin-bottom:6px}
+.b-lilac{background:var(--lilac)} .b-mint{background:var(--mint)}
+.b-coral{background:var(--coral)} .b-lime{background:var(--lime)}
+.b-pink{background:var(--pink)} .b-cream{background:var(--cream)}
+.b-navy{background:var(--navy);color:var(--inverse-ink)}
+.b-navy .eyebrow{color:var(--inverse-ink)}
+/* STAT CARDS — white, hairline, shadow-2 on hover only */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;margin-top:24px}
+.stat{position:relative;background:var(--canvas);border-radius:24px;padding:24px;cursor:pointer;transition:box-shadow .15s,transform .15s}
+.b-navy .stat{border:1px solid rgba(255,255,255,.2)}
+.stat:hover{box-shadow:0 4px 16px rgba(0,0,0,.06);transform:translateY(-2px)}
+.stat .big{font-size:34px;font-weight:540;letter-spacing:-.96px;line-height:1.1}
+.stat .big em{font-style:normal;font-size:18px;font-weight:340}
+.stat .lab{font-size:15px;font-weight:330;line-height:1.45;margin-top:8px}
+.stat .src{font-family:var(--mono);font-size:11px;letter-spacing:.6px;text-transform:uppercase;margin-top:12px;font-weight:400}
+.stat .src i{font-style:normal;font-weight:700}
+.stat .more{font-size:13px;font-weight:480;margin-top:10px}
+/* TOOLTIP */
+.tip{display:none;position:absolute;left:50%;top:-14px;transform:translate(-50%,-100%);width:340px;max-width:90vw;background:var(--inverse-canvas);color:#fff;border-radius:24px;padding:20px;z-index:50;font-size:14px;font-weight:330;line-height:1.45;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.tip::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:9px solid transparent;border-top-color:var(--inverse-canvas)}
+.stat:hover .tip,.stat.open .tip,.cont:hover .tip,.cont.open .tip{display:block}
+.tip .tt{font-weight:540;font-size:15px;margin-bottom:4px}
+.tip .dj{font-weight:340;font-style:italic;opacity:1;color:#cfcfe0;margin-bottom:8px}
+.tip dt{font-weight:480;margin-top:8px}
+.tip dd{color:#d9d9e8}
+.tip .doi{font-family:var(--mono);font-size:10px;letter-spacing:.6px;margin-top:10px;color:#9a9ab8;word-break:break-all}
+/* CONTRADICTION CARDS on pink block */
+.cont{position:relative;background:var(--canvas);border-radius:24px;padding:24px;cursor:pointer;transition:box-shadow .15s}
+.cont:hover{box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.cont .headline{font-size:19px;margin-bottom:6px}
+.cont p{font-size:15px;font-weight:330}
+.cont .more{font-size:13px;font-weight:480;margin-top:10px}
+/* SVG FIG */
+.fig{background:var(--canvas);border-radius:24px;padding:24px;margin-top:24px}
+.b-navy .fig{background:rgba(255,255,255,.06)}
+.legend{display:flex;gap:24px;flex-wrap:wrap;margin:8px 4px 4px;font-size:13px;font-weight:330}
+.legend .dot{display:inline-block;width:11px;height:11px;border-radius:9999px;margin-right:6px;vertical-align:middle}
+footer{max-width:1100px;margin:0 auto;padding:64px 32px;border-top:1px solid var(--hairline-soft)}
+@media(max-width:600px){.tip{left:auto;right:-8px;transform:translateY(-100%)}.tip::after{left:70%}.block{border-radius:0;padding:32px 20px;margin-left:-20px;margin-right:-20px}}
+</style>
+</head>
+<body>
+
+<div class="hero"><div class="wrap">
+  <h1 class="display">Blessures invisibles, obstacles visibles</h1>
+  <div class="q">Comment un historique de violences sexuelles influence-t-il l'expérience du cancer, de son traitement et des interactions avec le système de santé chez les femmes ?</div>
+  <div class="thesis"><p class="body-lg"><b>Thèse.</b> Un historique de violences sexuelles agit comme déterminant pour les trajectoires de cancer des femmes: risque accru, dépistage évité, détresse intensifiée pendant le traitement, lacunes systémiques ; et constitue donc une variable cliniquement maniable, pas une simple caractéristique de fond.</p></div>
+  <div class="hint"><span class="pill">Survolez chaque chiffre</span> <span class="pill secondary">Voir l'étude qui le soutient</span></div>
+</div></div>
+
+
+<section class="block b-lilac">
+  <div class="eyebrow">LE MODÈLE DE PARCOURS · ADAPTÉ DE CHATTERJEE 2025</div>
+  <h2>Une exposition transversale, trois voies convergentes</h2>
+  <p class="subhead">Biologique, comportementale et d'accès aux soins, qui agissent à chaque étape du parcours. Les thèmes 1→2→3 forment une cascade causale que le thème 4 interrompt.</p>
+  <div class="fig">
+ <svg viewBox="0 0 960 560" style="width:100%;height:auto" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <path d="M0,0 L9,3.5 L0,7 z" fill="#000"/>
+    </marker>
+    <style>
+      .boxtext{font-family:Inter,system-ui,sans-serif;font-size:11px;color:#111;text-align:center;
+        padding:14px 10px;box-sizing:border-box;width:100%;height:100%;
+        display:flex;flex-direction:column;align-items:center;line-height:1.4;overflow-wrap:break-word}
+      .boxtext strong{font-size:12.5px;margin-bottom:9px}
+      .boxtext p{margin:0 0 5px}
+      .citation{font-size:9px;opacity:.65;margin-top:auto;padding-top:8px;line-height:1.5}
+    </style>
+  </defs>
+
+  <!-- Exposition transversale -->
+  <rect x="20" y="14" width="920" height="48" rx="24" fill="#000"/>
+  <text x="480" y="43" text-anchor="middle" fill="#fff" font-size="16" font-weight="600">Historique de violences sexuelles : 1 femme sur 3</text>
+
+  <!-- Niveau 1 : flèches -->
+  <g stroke="#000" stroke-width="1.5" marker-end="url(#arr)">
+    <line x1="140" y1="62" x2="140" y2="100"/><line x1="360" y1="62" x2="360" y2="100"/>
+    <line x1="580" y1="62" x2="580" y2="100"/><line x1="800" y1="62" x2="800" y2="100"/>
+  </g>
+
+  <!-- Boîtes niveau 1 : rect et foreignObject IDENTIQUES (y=105, height=230) -->
+  <g font-family="Inter,system-ui,sans-serif">
+    <rect x="40" y="105" width="200" height="230" rx="16" fill="#c5b0f4"/>
+    <foreignObject x="40" y="105" width="200" height="230">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="boxtext">
+        <strong>1. RISQUE</strong>
+        <p>Cancer du col multiplié par 4,18 après abus sexuel dans l'enfance</p>
+        <p>Plus le nombre d'expériences adverses dans l'enfance (ACE) est élevé, plus le risque monte pour tout cancer : 1,35 pour 2–3 événements → 2,17 pour 4 et plus</p>
+        <p>Tabac · obésité · HPV · IL-6 ↑</p>
+        <span class="citation">Thomas 2026 · Hu 2021 · D'Elia 2018</span>
+      </div>
+    </foreignObject>
+
+    <rect x="260" y="105" width="200" height="230" rx="16" fill="#c8e6cd"/>
+    <foreignObject x="260" y="105" width="200" height="230">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="boxtext">
+        <strong>2. DÉPISTAGE</strong>
+        <p>20–40 % de participation en moins au frottis cervico-utérin</p>
+        <p>Détresse et douleur à l'examen, amplifiées par le PTSD</p>
+        <span class="citation">Coleman 2024 · Gesink 2015 · Danan 2022 · Farley 2002</span>
+      </div>
+    </foreignObject>
+
+    <rect x="480" y="105" width="200" height="230" rx="16" fill="#f3c9b6"/>
+    <foreignObject x="480" y="105" width="200" height="230">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="boxtext">
+        <strong>3. TRAITEMENT</strong>
+        <p>Déclencheurs procéduraux (radiothérapie, chirurgie)</p>
+        <p>Risque de re-traumatisation</p>
+        <span class="citation">Schnur 2018 · Åkeflo 2021 · Marshall 2022</span>
+      </div>
+    </foreignObject>
+
+    <rect x="700" y="105" width="200" height="230" rx="16" fill="#f4ecd6"/>
+    <foreignObject x="700" y="105" width="200" height="230">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="boxtext">
+        <strong>4. APRÈS-CANCER</strong>
+        <p>Bien-être sexuel ↓ · qualité de vie liée au cancer ↓</p>
+        <p>Satisfaction de soins ↓ pour les survivantes d'ACE</p>
+        <span class="citation">Åkeflo 2021 · Coker 2012 · Kesic 2026</span>
+      </div>
+    </foreignObject>
+  </g>
+
+  <!-- Niveau 2 : flèches pointillées (partent du bas des boîtes = 335) -->
+  <g stroke="#000" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr)">
+    <line x1="140" y1="335" x2="140" y2="370"/><line x1="360" y1="335" x2="360" y2="370"/>
+    <line x1="580" y1="335" x2="580" y2="370"/><line x1="800" y1="335" x2="800" y2="370"/>
+  </g>
+
+  <!-- Boîtes niveau 2 : y=375, height=115, identiques rect/foreignObject -->
+  <g font-family="Inter,system-ui,sans-serif">
+    <rect x="40" y="375" width="200" height="115" rx="16" fill="#dceeb1"/>
+    <foreignObject x="40" y="375" width="200" height="115">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="boxtext">
+        <strong>Trauma à l'admission</strong>
+        <p>Dépistage VS/ACE systématique</p>
+        <span class="citation">Fulton 2024</span>
+      </div>
+    </foreignObject>
+
+    <rect x="260" y="375" width="200" height="115" rx="16" fill="#dceeb1"/>
+    <foreignObject x="260" y="375" width="200" height="115">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="boxtext">
+        <strong>Autoprélèvement HPV</strong>
+        <p>+13,2 pts de participation · contrôle du patient · acceptable pour les survivantes</p>
+        <span class="citation">Costa 2023 · Madding 2024</span>
+      </div>
+    </foreignObject>
+
+    <rect x="480" y="375" width="200" height="115" rx="16" fill="#dceeb1"/>
+    <foreignObject x="480" y="375" width="200" height="115">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="boxtext">
+        <strong>Radiothérapie à pratiques sensibles</strong>
+        <p>Outil implémenté et évalué</p>
+        <span class="citation">Marshall 2022 · Elsner 2017</span>
+      </div>
+    </foreignObject>
+
+    <rect x="700" y="375" width="200" height="115" rx="16" fill="#dceeb1"/>
+    <foreignObject x="700" y="375" width="200" height="115">
+      <div xmlns="http://www.w3.org/1999/xhtml" class="boxtext">
+        <strong>Suivi centré sur les survivantes</strong>
+        <p>Principes trauma-informed care des survivantes</p>
+        <span class="citation">Peeren 2025 · Fulton 2024</span>
+      </div>
+    </foreignObject>
+  </g>
+
+  <text x="480" y="530" text-anchor="middle" font-size="11" font-family="JetBrains Mono,monospace" letter-spacing=".4">BANDE SUPÉRIEURE : OBSTACLES DOCUMENTÉS · BANDE INFÉRIEURE : RÉPONSES FONDÉES SUR LES PREUVES</text>
+</svg>
+    <div class="legend">
+      <span><span class="dot" style="background:#c5b0f4"></span>Risque</span>
+      <span><span class="dot" style="background:#c8e6cd"></span>Dépistage</span>
+      <span><span class="dot" style="background:#f3c9b6"></span>Traitement</span>
+      <span><span class="dot" style="background:#f4ecd6"></span>Après-cancer</span>
+      <span><span class="dot" style="background:#dceeb1"></span>Réponses</span>
+      <span><span class="dot" style="background:#000"></span>Exposition transversale</span>
+    </div>
+  </div>
+</section>
+
+<section class="block b-lilac" style="margin-top:-48px">
+  <div class="eyebrow">A · RISQUE : ÉPIDÉMIOLOGIE ET MÉCANISMES</div>
+  <h2>Les chiffres du risque</h2>
+  <p class="subhead">Le risque se concentre sur le cancer du col de l'utérus, porté par des mécanismes inflammatoires et comportementaux.</p>
+  <div class="grid">
+    <div class="stat"><div class="big">1 / 3</div><div class="lab">femmes exposées aux violences sexuelles dans le monde</div><div class="src"><i>Chatterjee 2025</i> · BMC Women's Health</div><div class="more">Survolez pour les détails</div>
+      <div class="tip"><div class="tt">Chatterjee R. (2025), BMC Women's Health</div><div class="dj">Scoping review, 12 études (2000–2025)</div><dl><dt>Résultat exact</dt><dd>Environ une femme sur trois rapporte une exposition à des violences sexuelles ; cadre théorique des trois voies convergentes (biologique, comportementale, accès aux soins).</dd><dt>Limite</dt><dd>12 études, PubMed seul, pas d'estimations groupées.</dd></dl><div class="doi">doi:10.1186/s12905-025-04223-y</div></div></div>
+    <div class="stat"><div class="big">OR 4,18</div><div class="lab">cancer du col de l'utérus après abus sexuel dans l'enfance</div><div class="src"><i>Thomas et al. 2026</i> · L'Encéphale</div><div class="more">Survolez pour les détails</div>
+      <div class="tip"><div class="tt">Thomas P. et al. (2026), L'Encéphale</div><div class="dj">Revue parapluie : 38 méta-analyses, ~20 millions d'individus</div><dl><dt>Résultat exact</dt><dd>Le cancer du col de l'utérus est l'issue physique la plus élevée après abus sexuel dans l'enfance : OR 4,18 (troubles du sommeil OR 16,17).</dd><dt>Limite</dt><dd>Preuve de second ordre ; OR possiblement gonflé par la confusion avec le HPV.</dd></dl><div class="doi">doi:10.1016/j.encep.2026.02.007</div></div></div>
+    <div class="stat"><div class="big">OR 1,26</div><div class="lab">abus sexuel seul, pour n'importe quel cancer</div><div class="src"><i>Hu et al. 2021</i> · Child Abuse &amp; Neglect</div><div class="more">Survolez pour les détails</div>
+      <div class="tip"><div class="tt">Hu Z. et al. (2021), Child Abuse &amp; Neglect</div><div class="dj">Méta-analyse : 18 études, 406 210 participants</div><dl><dt>Résultat exact</dt><dd>Abus sexuel dans l'enfance et cancer à l'âge adulte : OR 1,26 (abus physique OR 1,23).</dd></dl><div class="doi">doi:10.1016/j.chiabu.2021.105088</div></div></div>
+    <div class="stat"><div class="big">OR 1,35 → 2,17</div><div class="lab">dose-réponse ACE cumulés (2–3 vs ≥4 expériences)</div><div class="src"><i>Hu et al. 2021</i> · Child Abuse &amp; Neglect</div><div class="more">Survolez pour les détails</div>
+      <div class="tip"><div class="tt">Hu Z. et al. (2021), Child Abuse &amp; Neglect</div><div class="dj">Méta-analyse : 18 études, 406 210 participants</div><dl><dt>Résultat exact</dt><dd>2–3 ACE : OR 1,35 (IC 1,12–1,62) ; ≥ 4 ACE : OR 2,17 (IC 1,76–2,68).</dd><dt>Limite</dt><dd>Mesure cumulative large ; rétrospective ; confusion résiduelle (tabac, statut socioéconomique).</dd></dl><div class="doi">doi:10.1016/j.chiabu.2021.105088</div></div></div>
+    <div class="stat"><div class="big">OR 1,27 – 4,5</div><div class="lab">cancer ou précancer après agression sexuelle</div><div class="src"><i>Chatterjee 2025</i> · BMC Women's Health</div><div class="more">Survolez pour les détails</div>
+      <div class="tip"><div class="tt">Chatterjee R. (2025), BMC Women's Health</div><div class="dj">Scoping review, 12 études (2000–2025)</div><dl><dt>Résultat exact</dt><dd>Cancer/précancer : OR 1,27–4,5 ; infections liées au cancer (dont HPV) : RR (relative risk) 1,13–1,9 ; participation au dépistage réduite de 20–40 %.</dd></dl><div class="doi">doi:10.1186/s12905-025-04223-y</div></div></div>
+    <div class="stat"><div class="big">IL-6 · TNF-α · CRP ↑</div><div class="lab">activation immunitaire chronique après abus sexuel précoce</div><div class="src"><i>D'Elia et al. 2018</i> · Frontiers in Psychiatry</div><div class="more">Survolez pour les détails</div>
+      <div class="tip"><div class="tt">D'Elia A.T.D. et al. (2018), Frontiers in Psychiatry</div><div class="dj">Revue systématique, 17 études</div><dl><dt>Résultat exact</dt><dd>Augmentation de l'IL-6, du TNF-alpha et de la CRP (marqueurs d'inflamation) dans la majorité des études.</dd><dt>Limite</dt><dd>Petites études hétérogènes, pas de critère de jugement cancéreux direct.</dd></dl><div class="doi">doi:10.3389/fpsyt.2018.00354</div></div></div>
+  </div>
+</section>
+
+<section class="block b-mint">
+  <div class="eyebrow">B · DÉPISTAGE : PARTICIPATION, MÉCANISMES, SOLUTIONS</div>
+  <h2>Les chiffres du dépistage</h2>
+  <p class="subhead">Le cancer dont le risque est le plus élevé est précisément celui dont l'examen est le plus évité, et la barrière est modifiable.</p>
+  <div class="grid">
+    <div class="stat"><div class="big">−20 à −40 %</div><div class="lab">participation au dépistage du col chez les survivantes</div><div class="src"><i>Chatterjee 2025</i> · BMC Women's Health</div><div class="more">Survolez pour les détails</div>
+      <div class="tip"><div class="tt">Chatterjee R. (2025), BMC Women's Health</div><div class="dj">Scoping review, 12 études (2000–2025)</div><dl><dt>Résultat exact</dt><dd>Participation au dépistage réduite de 20 à 40 % chez les survivantes d'agression sexuelle.</dd></dl><div class="doi">doi:10.1186/s12905-025-04223-y</div></div></div>
+    <div class="stat"><div class="big">Détresse + douleur</div><div class="lab">aux examens gynécologiques, amplifiées par le PTSD sévère</div><div class="src"><i>Coleman et al. 2024</i> · Journal of Traumatic Stress</div><div class="more">Survolez pour les détails</div>
+      <div class="tip"><div class="tt">Coleman J.N. et al. (2024), Journal of Traumatic Stress</div><div class="dj">Revue systématique, 12 études</div><dl><dt>Résultat exact</dt><dd>Détresse légère à sévère et douleur légère à modérée, plus élevées que chez les non-survivantes, amplifiées par des symptômes PTSD sévères.</dd><dt>Limite</dt><dd>Petits échantillons ; risque de biais modéré.</dd></dl><div class="doi">doi:10.1002/jts.23006</div></div></div>
+    <div class="stat"><div class="big">53</div><div class="lab">obstacles psychosociaux au dépistage recensés</div><div class="src"><i>Bukowska-Durawa &amp; Luszczynska 2014</i> · Wspolczesna Onkologia</div><div class="more">Survolez pour les détails</div>
+      <div class="tip"><div class="tt">Bukowska-Durawa A., Luszczynska A. (2014)</div><div class="dj">Revue systématique : 48 études, 155 954 femmes</div><dl><dt>Résultat exact</dt><dd>Percevoir moins d'obstacles prédit la participation dans 100 % des études corrélationnelles ; le modèle de référence des obstacles.</dd><dt>Limite</dt><dd>Population générale, pas spécifique au trauma.</dd></dl><div class="doi">doi:10.5114/wo.2014.43158</div></div></div>
+    <div class="stat"><div class="big">+13,2 <em>pts</em></div><div class="lab">participation avec kits d'autoprélèvement HPV envoyés à toutes</div><div class="src"><i>Costa et al. 2023</i> · British Journal of Cancer</div><div class="more">Survolez pour les détails</div>
+      <div class="tip"><div class="tt">Costa S. et al. (2023), British Journal of Cancer</div><div class="dj">Méta-analyse de 33 essais randomisés contrôlés</div><dl><dt>Résultat exact</dt><dd>+13,2 points de pourcentage vs invitation standard ; +28,1 pts si remis en service de santé ; opt-in inférieur de 8,2 pts au mail-to-all.</dd><dt>Limite</dt><dd>Pas testé spécifiquement chez les survivantes.</dd></dl><div class="doi">doi:10.1038/s41416-022-02094-w</div></div></div>
+    <div class="stat"><div class="big">Acceptable</div><div class="lab">autoprélèvement HPV chez les survivantes de trauma sexuel</div><div class="src"><i>Madding et al. 2024</i> · étude qualitative</div><div class="more">Survolez pour les détails</div>
+      <div class="tip"><div class="tt">Madding R.A. et al. (2024)</div><div class="dj">Étude qualitative : HPV self-collection among survivors of sexual trauma</div><dl><dt>Résultat exact</dt><dd>L'autoprélèvement HPV est acceptable et préféré par les survivantes : il supprime le déclencheur tout en restant une procédure valide.</dd></dl><div class="doi">Vérifier le DOI dans Zotero</div></div></div>
+    <div class="stat"><div class="big">75 %</div><div class="lab">des interventions ciblant les obstacles ont un effet positif</div><div class="src"><i>Bukowska-Durawa &amp; Luszczynska 2014</i> · Wspolczesna Onkologia</div><div class="more">Survolez pour les détails</div>
+      <div class="tip"><div class="tt">Bukowska-Durawa A., Luszczynska A. (2014)</div><div class="dj">Revue systématique : 48 études, 155 954 femmes</div><dl><dt>Résultat exact</dt><dd>Les interventions ciblant les obstacles perçus augmentent la participation dans 75 % des études expérimentales.</dd></dl><div class="doi">doi:10.5114/wo.2014.43158</div></div></div>
+  </div>
+</section>
+
+<section class="block b-coral">
+  <div class="eyebrow">C · TRAITEMENT : RE-TRAUMATISATION PENDANT LES SOINS</div>
+  <h2>Les chiffres du traitement</h2>
+  <p class="subhead">Si le traitement seul peut traumatiser, une survivante arrive avec une vulnérabilité que le traitement aggrave.</p>
+  <div class="grid">
+    <div class="stat"><div class="big">PTSD 8 – 41 %</div><div class="lab">pendant le traitement d'un cancer ORL, sans trauma préalable</div><div class="src"><i>Weiss et al. 2025</i> · Current Oncology</div><div class="more">Survolez pour les détails</div>
+      <div class="tip"><div class="tt">Weiss O. et al. (2025), Current Oncology</div><div class="dj">Revue systématique, 14 études</div><dl><dt>Résultat exact</dt><dd>Prévalence du PTSD de 8 à 41 % chez les patients traités pour un cancer oto-rhino-laryngé ; la TCC (thérapie cognitivo-comportementale) améliore les symptômes.</dd><dt>Limite</dt><dd>Mesure PTSD hétérogène ; population non-traumatisée.</dd></dl><div class="doi">doi:10.3390/curroncol32030134</div></div></div>
+    <div class="stat"><div class="big">49 %</div><div class="lab">des patients en radiothérapie ressentent anxiété ou détresse</div><div class="src"><i>Elsner et al. 2017</i> · J Medical Radiation Sciences</div><div class="more">Survolez pour les détails</div>
+      <div class="tip"><div class="tt">Elsner K. et al. (2017), Journal of Medical Radiation Sciences</div><div class="dj">Revue systématique : 12 études, 1 363 patients</div><dl><dt>Résultat exact</dt><dd>Anxiété/détresse chez jusqu'à 49 % des patients en radiothérapie, maximale aux premières séances ; le soutien mené par les manipulateurs radio la réduit.</dd></dl><div class="doi">doi:10.1002/jmrs.208</div></div></div>
+    <div class="stat"><div class="big">18,5 %</div><div class="lab">de disclosure d'ACE chez les patientes obèses avec cancer de l'endomètre</div><div class="src"><i>Frerichs et al. 2026</i> · Gynecologic Oncology Reports</div><div class="more">Survolez pour les détails</div>
+      <div class="tip"><div class="tt">Frerichs H.D. et al. (2026), Gynecologic Oncology Reports</div><div class="dj">Série de cas (92 patientes) + scoping review</div><dl><dt>Résultat exact</dt><dd>18,5 % de disclosure d'ACE (dont 40 % abus sexuel) ; 6,4 comorbidités en moyenne ; 76,5 % au moins un trouble de santé mentale.</dd><dt>Limite</dt><dd>Centre unique ; sous-estimation par auto-déclaration ; pas de groupe comparatif.</dd></dl><div class="doi">doi:10.1016/j.gore.2026.102035</div></div></div>
+    <div class="stat"><div class="big">Implémenté</div><div class="lab">outil de radiothérapie trauma-informed : évalué avec succès</div><div class="src"><i>Marshall et al. 2022</i> · implementation study</div><div class="more">Survolez pour les détails</div>
+      <div class="tip"><div class="tt">Marshall D. et al. (2022)</div><div class="dj">Étude d'implémentation : Trauma-Informed Radiation Therapy — Sensitive Practice Tool</div><dl><dt>Résultat exact</dt><dd>Outil de pratiques sensibles implémenté puis évalué : le processus de soin peut être réorganisé pour réduire les déclencheurs.</dd></dl><div class="doi">doi:10.1016/j.jacr.2022.07.011</div></div></div>
+  </div>
+</section>
+
+<section class="block b-lime">
+  <div class="eyebrow">D · SYSTÈME : RÉPONSES DU SYSTÈME DE SANTÉ</div>
+  <h2>Les réponses du système</h2>
+  <p class="subhead">Les soins trauma-informed (TIC) sont la réponse convergente, à condition de rester honnête sur leur niveau de preuve.</p>
+  <div class="grid">
+    <div class="stat"><div class="big">Non prouvés</div><div class="lab">les soins trauma-informed (TIC) en oncologie : prometteurs mais non évalués</div><div class="src"><i>Davidson et al. 2023</i> · Trauma, Violence, &amp; Abuse</div><div class="more">Survolez pour les détails</div>
+      <div class="tip"><div class="tt">Davidson C.A. et al. (2023), Trauma, Violence &amp; Abuse</div><div class="dj">Scoping review, 13 sources</div><dl><dt>Résultat exact</dt><dd>Théorisation, efficacité et faisabilité des TIC non prouvées en cancérologie ; beaucoup de recommandations non fondées sur des preuves.</dd></dl><div class="doi">doi:10.1177/1524838022120836</div></div></div>
+    <div class="stat"><div class="big">Voix des survivantes</div><div class="lab">principes TIC définis par les survivantes elles-mêmes</div><div class="src"><i>Peeren et al. 2025</i> · BMC Health Services Research</div><div class="more">Survolez pour les détails</div>
+      <div class="tip"><div class="tt">Peeren S. et al. (2025), BMC Health Services Research</div><div class="dj">Revue systématique + méta-ethnographie</div><dl><dt>Résultat exact</dt><dd>Synthèse des perspectives des survivantes : sécurité, choix, contrôle, continuité relationnelle, réponse à la divulgation.</dd><dt>Limite</dt><dd>Santé en général, pas spécifique au cancer.</dd></dl><div class="doi">doi:10.1186/s12913-025-13584-x</div></div></div>
+  </div>
+</section>
+
+<section class="block b-pink">
+  <div class="eyebrow">LIMITES &amp; CONTRADICTIONS</div>
+  <h2>Ce que les chiffres ne disent pas</h2>
+  <p class="subhead">C'est ici que se joue l'analyse critique : contredire, nuancer, situer.</p>
+  <div class="grid">
+    <div class="cont"><div class="headline">« Pas de lien » violence–dépistage</div><p>Reingle Gonzalez 2018 ne trouve aucune association entre violence et utilisation du dépistage, mais des frottis anormaux plus fréquents. Si les survivantes se dépistent autant, pourquoi des frottis plus anormaux ? Exposition HPV plus élevée probable.</p><div class="more">Survolez pour la référence</div>
+      <div class="tip"><div class="tt">Reingle Gonzalez J.M. et al. (2018), Preventive Medicine</div><div class="dj">Revue méta-analytique, 36 études</div><dl><dt>Résultat exact</dt><dd>Violence associée à plus de diagnostics de cancer et de frottis anormaux, mais PAS à une utilisation moindre du dépistage.</dd><dt>Portée</dt><dd>Contre-argument direct à l'effet d'évitement ; l'énigme biologique (HPV) doit être reconnue.</dd></dl><div class="doi">doi:10.1016/j.ypmed.2018.07.008</div></div></div>
+    <div class="cont"><div class="headline">Résultats mixtes</div><p>Leite 2017 : sur 8 études, 5 trouvent une association violence–dépistage, 3 n'en trouvent aucune. Typologies de violence différentes, mesure de la participation (auto-déclaration vs registre), contextes différents.</p><div class="more">Survolez pour la référence</div>
+      <div class="tip"><div class="tt">Leite F.M.C. et al. (2017), Journal of Clinical Nursing</div><div class="dj">Revue systématique, 8 études</div><dl><dt>Résultat exact</dt><dd>Associations positives dans 5 études, nulles dans 3.</dd><dt>Portée</dt><dd>À présenter comme hétérogénéité documentée, pas comme échec de preuve.</dd></dl><div class="doi">doi:10.1111/jocn.13328</div></div></div>
+    <div class="cont"><div class="headline">Usage compensatoire « hypervigilant »</div><p>Certaines survivantes sur-utilisent au contraire les soins (stratégie de contrôle), ce qui peut annuler l'effet moyen d'évitement. Évitement et hypervigilance coexistent.</p><div class="more">Survolez pour la référence</div>
+      <div class="tip"><div class="tt">Chatterjee R. (2025), BMC Women's Health</div><div class="dj">Scoping review, 12 études (2000–2025)</div><dl><dt>Portée</dt><dd>Interdit le cliché « survivante = patiente qui évite » ; impose un cadrage par profils.</dd></dl><div class="doi">doi:10.1186/s12905-025-04223-y</div></div></div>
+    <div class="cont"><div class="headline">ACE ≠ VS</div><p>La plupart des études de risque mesurent les ACE au sens large, pas les violences sexuelles isolément. L'OR « abus sexuel seul » (1,26) est bien plus faible que l'OR cervical regroupé (4,18).</p><div class="more">Survolez pour la référence</div>
+      <div class="tip"><div class="tt">Hu Z. et al. (2021), Child Abuse &amp; Neglect</div><div class="dj">Méta-analyse : 18 études, 406 210 participants</div><dl><dt>Portée</dt><dd>Limitation majeure de la littérature « risque » pour une question portant sur les VS strictement.</dd></dl><div class="doi">doi:10.1016/j.chiabu.2021.105088</div></div></div>
+    <div class="cont"><div class="headline">Causalité non établie</div><p>Toutes les associations sont observationnelles : confusion par le tabac, le HPV, la défavorisation. Aucune cohorte prospective ne relie un historique de VS documenté au stade au diagnostic ou à la survie ; aucun core-outcome set.</p><div class="more">Survolez pour la référence</div>
+      <div class="tip"><div class="tt">Hu 2021 ; Reingle Gonzalez 2018 ; Chatterjee 2025</div><div class="dj">Méta-analyse ; revue méta-analytique ; scoping review</div><div class="doi">10.1016/j.chiabu.2021.105088 · 10.1016/j.ypmed.2018.07.008</div></div></div>
+    <div class="cont"><div class="headline">Confusions imbriquées</div><p>Les VS coexistent souvent avec la violence conjugale et la défavorisation ; l'effet propre des VS est difficile à isoler (Coker 2012). Les obstacles structurels se cumulent à l'effet trauma (Alizai 2026).</p><div class="more">Survolez pour les références</div>
+      <div class="tip"><div class="tt">Coker A.L. et al. (2012) ; Alizai Q. et al. (2026)</div><div class="dj">Étude transversale ; analyse sociodémographique</div><dl><dt>Portée</dt><dd>Argument d'intersectionnalité : les VS ne font pas effet seules.</dd></dl><div class="doi">Références du corpus primaire (Zotero)</div></div></div>
+    <div class="cont"><div class="headline">Réponses hétérogènes</div><p>Toutes les survivantes ne vivent pas les soins comme traumatiques (Åkeflo 2021). Éviter un cadrage uniquement déficitaire.</p><div class="more">Survolez pour la référence</div>
+      <div class="tip"><div class="tt">Åkeflo L. et al. (2021)</div><div class="dj">Étude transversale : sexual health and wellbeing after pelvic radiotherapy</div><dl><dt>Portée</dt><dd>La variabilité interindividuelle doit être reconnue.</dd></dl><div class="doi">Référence du corpus primaire (Zotero)</div></div></div>
+    <div class="cont"><div class="headline">Biais de mémoire et d'auto-déclaration</div><p>Exposition mesurée rétrospectivement ; échantillons qualitatifs auto-sélectionnés. Deux directions d'erreur : surestimation de la détresse, sous-estimation de l'exposition (non-divulgation).</p><div class="more">Survolez pour la référence</div>
+      <div class="tip"><div class="tt">Hu Z. et al. (2021) ; Frerichs H.D. et al. (2026)</div><div class="dj">Méta-analyse ; série de cas</div><dl><dt>Portée</dt><dd>Les deux biais vont dans des directions opposées.</dd></dl><div class="doi">10.1016/j.chiabu.2021.105088 · 10.1016/j.gore.2026.102035</div></div></div>
+    <div class="cont"><div class="headline">Populations aveugles de la recherche</div><p>Cancer du col et pays à hauts revenus dominent : cancer du sein et autres cancers, femmes âgées et racisées, personnes trans et non-binaires, PRFI quasiment absents.</p><div class="more">Survolez pour les références</div>
+      <div class="tip"><div class="tt">Chatterjee 2025 ; Hill et al. 2025 ; Davies et al. 2026</div><div class="dj">Scoping review ; scoping review ; revue systématique</div><dl><dt>Résultat exact</dt><dd>Hill : 92 études, États-Unis uniquement. Davies : pays OCDE, littérature anglophone.</dd></dl><div class="doi">10.1186/s12905-025-04223-y · 10.1002/ijgo.16112 · 10.1136/bmjsrh-2026-203225</div></div></div>
+  </div>
+</section>
+
+
+<script>
+document.querySelectorAll('.stat,.cont').forEach(el=>{
+  el.addEventListener('click',()=>{el.classList.toggle('open')});
+  el.addEventListener('keydown',e=>{if(e.key==='Enter')el.classList.toggle('open')});
+  el.setAttribute('tabindex','0');
+});
+</script>
+</body>
+</html>
