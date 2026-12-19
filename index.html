@@ -345,9 +345,17 @@ footer{max-width:1100px;margin:0 auto;padding:64px 32px;border-top:1px solid var
 
 <script>
 document.querySelectorAll('.stat,.cont').forEach(el=>{
-  el.addEventListener('click',()=>{el.classList.toggle('open')});
+  el.addEventListener('click',e=>{
+    e.stopPropagation();
+    const wasOpen = el.classList.contains('open');
+    document.querySelectorAll('.stat.open,.cont.open').forEach(o=>o.classList.remove('open'));
+    if(!wasOpen) el.classList.add('open');
+  });
   el.addEventListener('keydown',e=>{if(e.key==='Enter')el.classList.toggle('open')});
   el.setAttribute('tabindex','0');
+});
+document.addEventListener('click',()=>{
+  document.querySelectorAll('.stat.open,.cont.open').forEach(o=>o.classList.remove('open'));
 });
 </script>
 </body>
